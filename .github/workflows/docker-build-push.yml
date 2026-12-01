@@ -80,14 +80,14 @@ jobs:
 
       - name: DockerHub Login
         if: steps.dockerhub-credentials.outputs.provided == 'true'
-        uses: docker/login-action@v4.7.0
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.dockerhub_username }}
           password: ${{ secrets.dockerhub_password }}
 
       - name: Github CR Login
         if: contains(inputs.tags, 'ghcr.io')
-        uses: docker/login-action@v4.7.0
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
